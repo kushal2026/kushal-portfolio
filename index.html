@@ -11,12 +11,66 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}.na
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}@keyframes pulse{0%,100%{opacity:.2;transform:scale(.95)}50%{opacity:.4;transform:scale(1.05)}}
 @media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:55px 0;gap:45px}.hero-copy{order:1}.portrait{order:0;max-width:290px}.grid{grid-template-columns:1fr}.section{padding:58px 0}.contact{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* ===== Motion upgrade ===== */
+body::before{content:"";position:fixed;inset:-40%;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(170,130,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(170,130,255,.045) 1px,transparent 1px);background-size:58px 58px;mask-image:radial-gradient(ellipse at center,#000 10%,transparent 72%);animation:grid-drift 36s linear infinite}
+body>header,body>main,body>footer{position:relative;z-index:2}
+#particles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.72}
+#cursor-glow{position:fixed;left:50%;top:50%;width:460px;height:460px;border-radius:50%;pointer-events:none;z-index:1;opacity:.5;background:radial-gradient(circle,rgba(137,83,255,.13),rgba(55,184,255,.055) 35%,transparent 70%);transform:translate(-50%,-50%);transition:opacity .25s}
+#scroll-progress{position:fixed;left:0;top:0;width:100%;height:3px;z-index:100;background:linear-gradient(90deg,#a66cff,#4bc7ff);transform:scaleX(0);transform-origin:left;box-shadow:0 0 16px #8c58ff99}
+.gradient{background-size:220% 220%;animation:gradient-flow 6s ease infinite}
+.hero-copy>*{animation:hero-rise .85s cubic-bezier(.2,.75,.25,1) both}
+.hero-copy>.eyebrow{animation-delay:.08s}.hero-copy>h1{animation-delay:.18s}.hero-copy>.typing-line{animation-delay:.28s}.hero-copy>.lead{animation-delay:.36s}.hero-copy>.actions{animation-delay:.44s}.hero-copy>.chips{animation-delay:.52s}
+.typing-line{min-height:28px;margin:-4px 0 15px;color:#c9b5ff;font-size:15px;font-weight:650;letter-spacing:.02em}
+.typing-line .typed-word{color:#72d7ff}
+.typing-caret{display:inline-block;width:2px;height:17px;margin-left:4px;vertical-align:-3px;background:#b98bff;animation:caret-blink .8s steps(2,start) infinite}
+.portrait{transform:perspective(1000px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));transition:transform .18s ease-out;will-change:transform}
+.portrait .orbit{animation:orbit-drift 11s ease-in-out infinite}
+.portrait .orbit-two{position:absolute;inset:-34px;border:1px dashed rgba(75,199,255,.35);border-radius:42px;transform:rotate(-8deg);animation:orbit-spin 28s linear infinite;pointer-events:none}
+.portrait img{transform:translateZ(25px);backface-visibility:hidden}
+.float-label{position:absolute;z-index:3;padding:10px 13px;border:1px solid #ffffff26;border-radius:13px;background:rgba(13,12,31,.82);backdrop-filter:blur(12px);color:#e6ddff;font-size:11px;font-weight:750;letter-spacing:.04em;box-shadow:0 10px 35px #0007;animation:label-float 5s ease-in-out infinite}
+.label-one{top:12%;left:-10%;}.label-two{right:-8%;bottom:13%;animation-delay:-2.1s;color:#b7eaff}
+.section{position:relative}
+.section:before{content:"";position:absolute;top:-1px;left:50%;width:min(68%,720px);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#9b69ff66,#4bc7ff66,transparent)}
+.section h2{position:relative}
+.section h2:after{content:"";display:block;width:64px;height:3px;margin-top:17px;border-radius:3px;background:linear-gradient(90deg,#a66cff,#4bc7ff);box-shadow:0 0 16px #8f5cff66;transform-origin:left;animation:line-grow 1.2s ease both}
+.card{position:relative;overflow:hidden;transform-style:preserve-3d}
+.card:before{content:"";position:absolute;inset:-1px;pointer-events:none;opacity:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(166,108,255,.16),transparent 65%);transition:opacity .35s}
+.card:hover:before{opacity:1}
+.card:hover{transform:perspective(900px) rotateX(var(--card-ry,0deg)) rotateY(var(--card-rx,0deg)) translateY(-7px);border-color:#9c6aff99;box-shadow:0 18px 48px #0005,0 0 28px #8b55ff15}
+.skill{position:relative;overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.skill:after{content:"";position:absolute;top:-120%;left:-35%;width:26%;height:340%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff22,transparent);transition:left .55s}
+.skill:hover{transform:translateY(-4px) scale(1.035);border-color:#a66cffaa;background:#a66cff15}
+.skill:hover:after{left:125%}
+.status{animation:status-glow 2.8s ease-in-out infinite}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:-80%;left:-45%;width:32%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff4a,transparent);transition:left .65s}
+.btn:hover:after{left:125%}
+.navlinks a{position:relative;transition:color .25s}
+.navlinks a:after{content:"";position:absolute;left:0;bottom:-8px;width:100%;height:2px;background:linear-gradient(90deg,#a66cff,#4bc7ff);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.navlinks a:hover:after{transform:scaleX(1)}
+.reveal{opacity:0;transform:translateY(42px) scale(.985);filter:blur(5px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.75,.25,1),filter .85s ease}
+.reveal.show{opacity:1;transform:none;filter:blur(0)}
+footer{position:relative;overflow:hidden}
+@keyframes grid-drift{to{transform:translate3d(58px,58px,0)}}
+@keyframes gradient-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes hero-rise{from{opacity:0;transform:translateY(26px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes caret-blink{to{visibility:hidden}}
+@keyframes orbit-drift{0%,100%{transform:rotate(5deg) translateY(0)}50%{transform:rotate(2deg) translateY(-7px)}}
+@keyframes orbit-spin{to{transform:rotate(352deg)}}
+@keyframes label-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes line-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes status-glow{0%,100%{box-shadow:0 0 0 rgba(184,139,255,0)}50%{box-shadow:0 0 18px rgba(184,139,255,.2)}}
+@media(max-width:760px){#cursor-glow{display:none}.float-label{font-size:9px;padding:8px 10px}.label-one{left:-4%}.label-two{right:-3%}.portrait .orbit-two{inset:-22px}}
+@media(prefers-reduced-motion:reduce){body:before,#particles,#cursor-glow,#scroll-progress,.float-label,.portrait .orbit-two{display:none!important}.hero-copy>*{animation:none!important}.reveal{opacity:1;transform:none;filter:none;transition:none}.gradient,.status{animation:none!important}.section h2:after{animation:none}}
+
 </style>
 </head>
 <body>
+<canvas id="particles" aria-hidden="true"></canvas><div id="cursor-glow" aria-hidden="true"></div><div id="scroll-progress" aria-hidden="true"></div>
 <header class="wrap nav"><a class="brand" href="#home">K<span>R</span>.</a><nav class="navlinks"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Project</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><a class="btn ghost" href="Kushal_Reddy_Resume.pdf" download>Download resume ↗</a></header>
 <main>
-<section class="wrap hero" id="home"><div class="hero-copy"><div class="eyebrow">Independent product builder · SAP / ERP professional</div><h1>Turning ideas<br>into <span class="gradient">digital experiences.</span></h1><p class="lead">I'm Kushal Reddy. I work across SAP business processes and reporting, and I'm exploring product development through AI-assisted building. My current independent project is CLIPAI.</p><div class="actions"><a class="btn" href="#projects">Explore my work ↓</a><a class="btn ghost" href="Kushal_Reddy_Resume.pdf" download>Download resume</a></div><div class="chips"><span class="chip">SAP Business One</span><span class="chip">SAP S/4HANA MM</span><span class="chip">SQL / HANA</span><span class="chip">AI-assisted building</span></div></div><div class="portrait"><div class="orbit"></div><img src="assets/avatar.webp" alt="Illustrated avatar portrait for Kushal Reddy"></div></section>
+<section class="wrap hero" id="home"><div class="hero-copy"><div class="eyebrow">Independent product builder · SAP / ERP professional</div><h1>Turning ideas<br>into <span class="gradient">digital experiences.</span></h1><div class="typing-line">Currently exploring: <span class="typed-word" id="typed-word">SAP workflows</span><span class="typing-caret"></span></div><p class="lead">I'm Kushal Reddy. I work across SAP business processes and reporting, and I'm exploring product development through AI-assisted building. My current independent project is CLIPAI.</p><div class="actions"><a class="btn" href="#projects">Explore my work ↓</a><a class="btn ghost" href="Kushal_Reddy_Resume.pdf" download>Download resume</a></div><div class="chips"><span class="chip">SAP Business One</span><span class="chip">SAP S/4HANA MM</span><span class="chip">SQL / HANA</span><span class="chip">AI-assisted building</span></div></div><div class="portrait"><div class="orbit"></div><div class="orbit-two"></div><div class="float-label label-one">SAP MM · ERP</div><div class="float-label label-two">CLIPAI · BUILDING</div><img src="assets/avatar.webp" alt="Illustrated avatar portrait for Kushal Reddy"></div></section>
 <section class="section" id="about"><div class="wrap reveal"><div class="kicker">01 / About</div><h2>Business process thinking.<br><span class="gradient">Curiosity to build.</span></h2><p class="muted" style="max-width:780px">I have a commerce background and hands-on exposure to SAP Business One and SAP S/4HANA MM. My work has involved procurement workflows, SQL/HANA queries, report modifications and validations. Outside my professional work, I have been developing CLIPAI with AI assistance and learning through the process of turning an idea into a working product.</p><p class="small">This portfolio distinguishes professional experience from independent project work. It does not imply that CLIPAI is launched or commercially available.</p></div></section>
 <section class="section" id="experience"><div class="wrap reveal"><div class="kicker">02 / Experience</div><h2>Professional journey</h2><div class="timeline"><div class="card"><div class="tag">February 2025 – November 2026 · Krijay Technologies</div><h3>SAP / ERP Functional & Reporting Work</h3><p class="muted">Hands-on experience with SAP Business One and SAP S/4HANA MM. Exposure to procurement workflows such as purchase requisitions, purchase orders, goods receipt and invoice verification. Worked with SAP HANA SQL, Query Manager, SSMS, Crystal Reports, add-ons, report changes and business validations.</p></div></div></div></section>
 <section class="section" id="projects"><div class="wrap reveal"><div class="kicker">03 / Independent work</div><h2>One project in focus.</h2><div class="card"><div class="tag">AI-assisted development · 2026</div><h3 style="font-size:27px">CLIPAI <span class="gradient">/ Video clipping application</span></h3><span class="status">In development · approximately 85% complete (self-estimated)</span><p class="muted">An independent project concept focused on helping users turn long-form videos into shorter clips. The current work includes a React/Vite frontend, a Node.js/Express backend, a local video-upload and FFmpeg processing workflow, and backend groundwork for YouTube metadata. Automated highlight detection remains an area of ongoing work.</p><div class="chips"><span class="chip">React + Vite</span><span class="chip">Node.js + Express</span><span class="chip">FFmpeg</span><span class="chip">YouTube metadata groundwork</span></div><p class="small" style="margin-top:17px">Built with AI assistance. Project features and completion estimate reflect the current development state and should be updated as the app evolves.</p></div></div></section>
@@ -24,5 +78,87 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}.na
 <section class="section"><div class="wrap reveal"><div class="kicker">05 / Education</div><h2>Learning foundation</h2><div class="grid"><div class="card"><h3>Master of Commerce (M.Com)</h3><p class="muted">Pursuing</p></div><div class="card"><h3>Bachelor of Commerce (B.Com)</h3><p class="muted">Completed</p></div></div><p class="small" style="margin-top:18px">Certifications: Tally Prime · Excel Pro</p></div></section>
 <section class="section" id="contact"><div class="wrap reveal"><div class="contact"><div><div class="kicker">06 / Contact</div><h2 style="margin:8px 0">Let's connect.</h2><p class="muted" style="margin:0">Contact details and professional links can be added here.</p></div><a class="btn" href="Kushal_Reddy_Resume.pdf" download>Get my resume ↗</a></div></div></section>
 </main><footer>© <span id="year"></span> Kushal Reddy · Personal portfolio</footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));</script>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('show');revealObserver.unobserve(entry.target);}
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+/* Rotating typewriter line */
+const typed=document.getElementById('typed-word');
+const phrases=['SAP workflows','smart video tools','business process ideas','digital experiences'];
+let phraseIndex=0,charIndex=0,deleting=false;
+function typeLoop(){
+  if(!typed||reduceMotion)return;
+  const phrase=phrases[phraseIndex];
+  charIndex+=deleting?-1:1;
+  typed.textContent=phrase.slice(0,charIndex);
+  let delay=deleting?42:78;
+  if(!deleting&&charIndex===phrase.length){deleting=true;delay=1350;}
+  else if(deleting&&charIndex===0){deleting=false;phraseIndex=(phraseIndex+1)%phrases.length;delay=350;}
+  window.setTimeout(typeLoop,delay);
+}
+if(!reduceMotion)window.setTimeout(typeLoop,550);
+
+/* Subtle animated particle network */
+const canvas=document.getElementById('particles');
+const ctx=canvas&&canvas.getContext('2d');
+let dots=[],raf=0,w=0,h=0,dpr=1;
+function resizeCanvas(){
+  if(!canvas||!ctx)return;
+  dpr=Math.min(window.devicePixelRatio||1,1.6);w=window.innerWidth;h=window.innerHeight;
+  canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);
+  canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  const count=Math.min(78,Math.max(28,Math.floor(w*h/19000)));
+  dots=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.26,vy:(Math.random()-.5)*.26,r:Math.random()*1.5+.45}));
+}
+function drawParticles(){
+  if(!ctx)return;
+  ctx.clearRect(0,0,w,h);
+  for(let i=0;i<dots.length;i++){
+    const p=dots[i];p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(186,160,255,.58)';ctx.fill();
+    for(let j=i+1;j<dots.length;j++){
+      const q=dots[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);
+      if(dist<118){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(105,160,255,'+(0.11*(1-dist/118))+')';ctx.lineWidth=.7;ctx.stroke();}
+    }
+  }
+  if(!reduceMotion)raf=window.requestAnimationFrame(drawParticles);
+}
+if(canvas&&ctx){resizeCanvas();drawParticles();window.addEventListener('resize',resizeCanvas,{passive:true});}
+
+/* Pointer glow, portrait parallax and card tilt */
+const glow=document.getElementById('cursor-glow'),portrait=document.querySelector('.portrait');
+if(window.matchMedia('(pointer:fine)').matches){
+  window.addEventListener('pointermove',e=>{
+    if(glow){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';}
+    if(portrait){
+      const r=portrait.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/(r.width/2),dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
+      if(Math.abs(dx)<1.5&&Math.abs(dy)<1.5){portrait.style.setProperty('--tilt-x',(dx*5).toFixed(2)+'deg');portrait.style.setProperty('--tilt-y',(-dy*5).toFixed(2)+'deg');}
+    }
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>{if(portrait){portrait.style.setProperty('--tilt-x','0deg');portrait.style.setProperty('--tilt-y','0deg');}});
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('pointermove',e=>{
+      const r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+      card.style.setProperty('--mx',x+'px');card.style.setProperty('--my',y+'px');
+      const rx=((x/r.width)-.5)*5,ry=((y/r.height)-.5)*-5;
+      card.style.setProperty('--card-rx',rx.toFixed(2)+'deg');card.style.setProperty('--card-ry',ry.toFixed(2)+'deg');
+    });
+    card.addEventListener('pointerleave',()=>{card.style.setProperty('--card-rx','0deg');card.style.setProperty('--card-ry','0deg');});
+  });
+}
+
+/* Reading progress */
+const progress=document.getElementById('scroll-progress');
+function updateProgress(){
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  if(progress)progress.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')';
+}
+window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+</script>
 </body></html>
