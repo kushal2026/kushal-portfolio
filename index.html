@@ -107,6 +107,10 @@ body:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opaci
 @media(max-width:720px){.hero-art:before{inset:-40px}.hero-art:after{inset:-25px}.stage{animation:stageHover 8s ease-in-out infinite}.photo-scan:after{opacity:.28}.contact:before{width:130vw;height:130vw}.hud{animation:none}}
 @media(prefers-reduced-motion:reduce){body:before,body:after,.hero-copy,.hero-art,.hero-art:before,.hero-art:after,.stage,.photo img,.photo-scan:before,.photo-scan:after,.corner,.float,.stats:after,.marquee span,.head h2,.skill,.skill:after,.project,.project-art:before,.project-art:after,.edu,.contact:before,.hud{animation:none!important;translate:none!important;transform:none!important}}
 
+
+.cursor-spark{position:fixed;z-index:9999;pointer-events:none;width:7px;height:7px;border-radius:50%;background:#ffd39a;box-shadow:0 0 8px #ff7b31,0 0 20px #ff641f;animation:sparkBurst .68s ease-out forwards}
+@keyframes sparkBurst{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.05) translateY(-28px)}}
+@media(prefers-reduced-motion:reduce){.cursor-spark{display:none}}
 </style></head><body>
 <div id="loader"><div class="loadbox"><div class="loadlogo">K<b>G</b></div><div class="loadtxt">Loading Kushal Guntur's portfolio</div><div class="loadline"><i></i></div></div></div>
 <canvas id="scene"></canvas><div class="grain"></div><div id="cursor"></div><div id="aura"></div><div id="scrollline"><div class="scrollfill"></div></div>
@@ -146,4 +150,6 @@ const cur=$('#cursor'),aura=$('#aura');let x=innerWidth/2,y=innerHeight/2,ax=x,a
 const stage=$('#stage'),art=$('.hero-art');if(matchMedia('(pointer:fine)').matches&&!reduce){art.addEventListener('pointermove',e=>{const r=art.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;stage.style.transform='rotateY('+(dx*10)+'deg) rotateX('+(-dy*8)+'deg)'});art.addEventListener('pointerleave',()=>stage.style.transform='')}
 $$('.skill').forEach(card=>{if(matchMedia('(pointer:fine)').matches&&!reduce){card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;card.style.setProperty('--x',x+'px');card.style.setProperty('--y',y+'px');card.style.transform='perspective(850px) rotateY('+(((x/r.width)-.5)*8)+'deg) rotateX('+(((y/r.height)-.5)*-8)+'deg) translateY(-5px)'});card.addEventListener('pointerleave',()=>card.style.transform='')}})
 if(matchMedia('(pointer:fine)').matches&&!reduce){$$('.magnetic').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.08)+'px,'+((e.clientY-r.top-r.height/2)*.12)+'px)'});el.addEventListener('pointerleave',()=>el.style.transform='')})}
+
+if(matchMedia('(pointer:fine)').matches&&!reduce){let lastSpark=0;addEventListener('pointermove',e=>{if(e.timeStamp-lastSpark<30)return;lastSpark=e.timeStamp;const s=document.createElement('i');s.className='cursor-spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);s.addEventListener('animationend',()=>s.remove(),{once:true})},{passive:true})}
 </script></body></html>
