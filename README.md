@@ -1,11 +1,11 @@
-# Kushal Reddy — Personal Portfolio
+# Kushal Guntur — Personal Portfolio
 
 A responsive, animated personal portfolio website.
 
 ## Files
 - `index.html` — portfolio homepage
 - `assets/avatar.webp` — illustrated profile portrait
-- `Kushal_Reddy_Resume.pdf` — downloadable resume
+- `Kushal_Guntur_Resume.pdf` — downloadable resume
 
 ## Publish with GitHub Pages
 1. Open **Settings → Pages**.
