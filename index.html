@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="Kushal Reddy — SAP / ERP professional and independent product builder.">
-<title>Kushal Reddy — Portfolio</title>
+<meta name="description" content="Kushal Guntur — SAP / ERP professional and independent product builder.">
+<title>Kushal Guntur — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -139,13 +139,64 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-off
 @media(max-width:900px){.hero{grid-template-columns:1fr 1fr;min-height:620px}.hero h1{font-size:clamp(64px,10vw,94px)}.hero-visual{min-height:430px}.portrait-wrap{height:390px}.hero-index{display:none}.project-grid{grid-template-columns:1fr}.project-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.fact{border-bottom:0}.experience-intro{grid-template-columns:1fr;gap:20px}.skills-layout{gap:35px}}
 @media(max-width:650px){.side-line{left:7px}.wrap{width:88%}.topbar{height:65px}.logo{font-size:18px}.navlinks{gap:14px;font-size:8px}.resume-btn{display:none}.nav{justify-content:flex-end}.hero{grid-template-columns:1fr;padding:52px 0 65px;gap:18px}.ghost-word{top:26px;font-size:36vw}.hero-copy{padding-top:15px}.hero h1{font-size:clamp(67px,17vw,100px)}.hero-visual{min-height:390px}.portrait-wrap{height:360px;width:72%}.float-tag.t1{left:0}.float-tag.t2{right:0}.float-tag.t3{left:0}.float-tag.t4{right:0}.section{padding:78px 0}.section-head{display:block;margin-bottom:35px}.section-note{margin-top:18px}.section-title{font-size:68px}.project-main{padding:25px;min-height:345px}.project-main h3{font-size:58px;margin-top:60px}.project-facts{grid-template-columns:1fr}.fact{padding:10px 0;border-bottom:1px solid #282522}.timeline-row{grid-template-columns:46px 1fr;gap:10px}.timeline-row p{grid-column:2}.timeline-num{font-size:29px}.about-layout,.skills-layout,.contact-layout{grid-template-columns:1fr;gap:32px}.about-statement{font-size:70px}.skills-big{font-size:75px}.skill-row{grid-template-columns:95px 1fr;gap:14px}.education-row{grid-template-columns:1fr}.contact-title{font-size:75px}.bottom-hud{gap:8px;padding:9px 10px;font-size:7px;bottom:9px}.footer{padding-bottom:75px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal,.stagger>*{opacity:1;transform:none}.side-line{display:none}}
+
+/* ===== Identity + cinematic motion enhancement ===== */
+:root{--orange-glow:rgba(240,75,37,.65)}
+.particle-field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.76;mix-blend-mode:screen}
+#cursor-aura{position:fixed;left:50%;top:50%;width:340px;height:340px;border-radius:50%;z-index:0;pointer-events:none;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(240,75,37,.12),rgba(240,75,37,.045) 38%,transparent 70%);transition:opacity .3s}
+.hero{isolation:isolate}
+.hero-copy{perspective:900px}
+.hero h1 span{transform-origin:left center;animation:name-slam .95s cubic-bezier(.16,.8,.18,1) both}
+.hero h1 span:nth-child(2){animation-delay:.16s}
+.hero-copy .eyebrow{animation:copy-in .8s .06s both}
+.hero-copy .role{animation:copy-in .8s .28s both}
+.hero-copy .hero-desc{animation:copy-in .8s .38s both}
+.hero-copy .hero-actions{animation:copy-in .8s .48s both}
+.hero-copy .hero-meta{animation:copy-in .8s .58s both}
+.hero-visual{isolation:isolate;perspective:1200px}
+.hero-visual .motion-halo{position:absolute;z-index:0;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(240,75,37,.85);box-shadow:0 0 25px rgba(240,75,37,.35),inset 0 0 45px rgba(240,75,37,.12);animation:halo-pulse 3.7s ease-in-out infinite}
+.hero-visual .motion-halo:before,.hero-visual .motion-halo:after{content:"";position:absolute;inset:-20px;border-radius:50%;border:1px dashed rgba(255,118,76,.52);animation:halo-spin 22s linear infinite}
+.hero-visual .motion-halo:after{inset:-42px;border:1px solid transparent;border-top-color:#ff6b3b;border-bottom-color:rgba(240,75,37,.25);animation:halo-spin 13s linear infinite reverse}
+.hero-visual .orbit-streak{position:absolute;z-index:3;width:92%;height:30%;border:1px solid rgba(255,104,54,.75);border-radius:50%;transform:rotate(-18deg);pointer-events:none;filter:drop-shadow(0 0 8px rgba(240,75,37,.65));animation:streak-orbit 9s linear infinite}
+.hero-visual .streak-two{width:102%;height:19%;transform:rotate(24deg);border-color:rgba(255,160,95,.55);animation-duration:14s;animation-direction:reverse}
+.portrait-wrap{animation:portrait-float 6s ease-in-out infinite;transform-style:preserve-3d;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 42px rgba(240,75,37,.14)}
+.portrait-wrap img{transform:scale(1.015);filter:saturate(1.06) contrast(1.04);transition:filter .6s,transform 1s}
+.hero-visual:hover .portrait-wrap img{transform:scale(1.07);filter:saturate(1.16) contrast(1.07)}
+.float-tag{backdrop-filter:blur(12px);box-shadow:0 0 16px rgba(240,75,37,.09),0 12px 35px #0009;transition:border-color .25s,background .25s}
+.float-tag:hover{border-color:var(--orange);background:#20110d;z-index:10}
+.project-main,.edu,.contact-link,.fact{transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.project-main:hover,.edu:hover{transform:translateY(-8px);border-color:var(--orange);box-shadow:0 18px 48px rgba(240,75,37,.13)}
+.tool-tags span{transition:transform .25s,border-color .25s,color .25s}
+.tool-tags span:hover{transform:translateY(-4px);border-color:var(--orange);color:#fff}
+.orange-btn,.resume-btn{box-shadow:0 0 0 rgba(240,75,37,0);transition:all .3s}
+.orange-btn:hover,.resume-btn:hover{box-shadow:0 0 24px rgba(240,75,37,.32)}
+.section-label{position:relative}
+.section-label:before{content:"";display:inline-block;width:24px;height:1px;background:var(--orange);vertical-align:middle;margin-right:10px;box-shadow:0 0 9px var(--orange)}
+.section-title span,.about-statement span,.skills-big span,.contact-title span{text-shadow:0 0 26px rgba(240,75,37,.18)}
+.section{overflow:hidden}
+.section:after{content:"";position:absolute;right:-190px;top:15%;width:360px;height:360px;border-radius:50%;border:1px solid rgba(240,75,37,.08);box-shadow:0 0 0 28px rgba(240,75,37,.018),0 0 0 58px rgba(240,75,37,.012);pointer-events:none;animation:slow-rotate 36s linear infinite}
+.timeline-row:hover .timeline-num{animation:number-jump .45s ease}
+.hud-live{animation:live-glow 2s ease-in-out infinite}
+.bottom-hud{animation:hud-rise .8s .8s both}
+@keyframes name-slam{0%{opacity:0;transform:translateY(70px) skewY(5deg);filter:blur(12px)}75%{opacity:1;transform:translateY(-5px) skewY(-1deg);filter:blur(0)}100%{transform:none}}
+@keyframes copy-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes halo-pulse{0%,100%{transform:scale(.94);opacity:.65;box-shadow:0 0 20px rgba(240,75,37,.2),inset 0 0 35px rgba(240,75,37,.08)}50%{transform:scale(1.04);opacity:1;box-shadow:0 0 42px rgba(240,75,37,.52),inset 0 0 55px rgba(240,75,37,.18)}}
+@keyframes halo-spin{to{transform:rotate(360deg)}}
+@keyframes streak-orbit{0%{transform:rotate(-18deg) translateY(-8px)}50%{transform:rotate(2deg) translateY(9px)}100%{transform:rotate(-18deg) translateY(-8px)}}
+@keyframes portrait-float{0%,100%{transform:translateY(0) rotateY(-1deg)}50%{transform:translateY(-13px) rotateY(1deg)}}
+@keyframes slow-rotate{to{transform:rotate(360deg)}}
+@keyframes number-jump{50%{transform:translateY(-5px);color:#fff}}
+@keyframes live-glow{0%,100%{box-shadow:0 0 0 rgba(240,75,37,0)}50%{box-shadow:0 0 18px rgba(240,75,37,.42)}}
+@keyframes hud-rise{from{opacity:0;transform:translate(-50%,18px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:650px){.hero-visual .motion-halo{width:70%}.hero-visual .orbit-streak{width:94%}.hero-visual .streak-two{width:100%}}
+@media(prefers-reduced-motion:reduce){.particle-field,#cursor-aura,.hero-visual .motion-halo,.hero-visual .orbit-streak{display:none!important}.portrait-wrap,.hero h1 span,.hero-copy>* ,.bottom-hud{animation:none!important}.section:after{animation:none}}
 </style>
 </head>
-<body>
+<body><canvas class='particle-field' aria-hidden='true'></canvas><div id='cursor-aura' aria-hidden='true'></div>
 <div class="side-line" aria-hidden="true"></div>
 <header class="topbar">
  <div class="wrap nav">
-  <a class="logo" href="#home"><span class="logo-dot">K</span> KUSHAL REDDY</a>
+  <a class="logo" href="#home"><span class="logo-dot">K</span> KUSHAL GUNTUR</a>
   <nav class="navlinks" aria-label="Main navigation"><a href="#home">Home</a><a href="#work">Work</a><a href="#experience">Journey</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <a class="resume-btn" href="Kushal_Reddy_Resume.pdf" download>Resume <span class="arrow">↗</span></a>
  </div>
@@ -161,8 +212,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-off
   <div class="hero-actions"><a class="orange-btn" href="#work">Explore my work <span class="arrow">↘</span></a><a class="text-link" href="Kushal_Reddy_Resume.pdf" download>Download resume ↗</a></div>
   <div class="hero-meta">Based in India <b>·</b> Commerce graduate <b>·</b> M.Com pursuing</div>
  </div>
- <div class="hero-visual">
-  <div class="portrait-wrap"><img src="assets/avatar.webp" alt="Illustrated portrait of Kushal Reddy"></div>
+ <div class="hero-visual"><div class="motion-halo"></div><div class="orbit-streak streak-one"></div><div class="orbit-streak streak-two"></div>
+  <div class="portrait-wrap"><img src="assets/avatar.webp" alt="Illustrated portrait of Kushal Guntur"></div>
   <span class="float-tag t1">SAP BUSINESS ONE</span><span class="float-tag t2">SAP S/4HANA MM</span><span class="float-tag t3">HANA SQL</span><span class="float-tag t4">CLIPAI / IN BUILD</span>
   <div class="hero-index"><div><strong>02</strong><span>SAP platforms</span></div><div><strong>01</strong><span>Active project</span></div><div><strong>04</strong><span>Procurement steps</span></div></div>
   <div class="float-mark">KR / 26</div>
@@ -236,7 +287,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-off
  </div>
 </section>
 </main>
-<footer class="wrap footer"><span>© <span id="year"></span> KUSHAL REDDY</span><span>BUILT WITH PURPOSE · INDIA</span><span>BACK TO TOP ↑</span></footer>
+<footer class="wrap footer"><span>© <span id="year"></span> KUSHAL GUNTUR</span><span>BUILT WITH PURPOSE · INDIA</span><span>BACK TO TOP ↑</span></footer>
 <div class="bottom-hud"><span class="hud-dot"></span><span>ERP / SAP</span><span class="hud-divider"></span><span>CLIPAI / IN DEVELOPMENT</span><span class="hud-divider"></span><span class="hud-live">AVAILABLE TO CONNECT</span></div>
 
 <script>
@@ -269,6 +320,56 @@ if(!reduceMotion&&window.matchMedia('(pointer:fine)').matches){
   });
   tag.addEventListener('pointerleave',()=>tag.style.transform='');
  });
+}
+
+/* Motion canvas: drifting embers and connected points */
+const motionCanvas=document.querySelector('.particle-field');
+const motionCtx=motionCanvas?.getContext('2d');
+const lowMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let motionDots=[],motionW=0,motionH=0,motionDpr=1,motionFrame=0;
+function sizeMotionCanvas(){
+ if(!motionCanvas||!motionCtx)return;
+ motionDpr=Math.min(window.devicePixelRatio||1,1.5);
+ motionW=window.innerWidth;motionH=window.innerHeight;
+ motionCanvas.width=Math.floor(motionW*motionDpr);motionCanvas.height=Math.floor(motionH*motionDpr);
+ motionCanvas.style.width=motionW+'px';motionCanvas.style.height=motionH+'px';
+ motionCtx.setTransform(motionDpr,0,0,motionDpr,0,0);
+ const total=Math.min(64,Math.max(24,Math.round(motionW*motionH/24000)));
+ motionDots=Array.from({length:total},()=>({x:Math.random()*motionW,y:Math.random()*motionH,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.28,r:Math.random()*1.45+.35,life:Math.random()*Math.PI*2}));
+}
+function paintMotion(){
+ if(!motionCtx)return;
+ motionCtx.clearRect(0,0,motionW,motionH);
+ for(let i=0;i<motionDots.length;i++){
+  const p=motionDots[i];p.x+=p.vx;p.y+=p.vy;p.life+=.018;
+  if(p.x<0)p.x=motionW;if(p.x>motionW)p.x=0;if(p.y<0)p.y=motionH;if(p.y>motionH)p.y=0;
+  const alpha=.3+.35*(.5+.5*Math.sin(p.life));
+  motionCtx.beginPath();motionCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  motionCtx.fillStyle='rgba(255,111,65,'+alpha+')';motionCtx.fill();
+  for(let j=i+1;j<motionDots.length;j++){
+   const q=motionDots[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+   if(d<105){motionCtx.beginPath();motionCtx.moveTo(p.x,p.y);motionCtx.lineTo(q.x,q.y);motionCtx.strokeStyle='rgba(240,75,37,'+(.13*(1-d/105))+')';motionCtx.lineWidth=.65;motionCtx.stroke();}
+  }
+ }
+ if(!lowMotion)motionFrame=requestAnimationFrame(paintMotion);
+}
+if(motionCanvas&&motionCtx){sizeMotionCanvas();paintMotion();window.addEventListener('resize',sizeMotionCanvas,{passive:true});}
+
+/* Pointer-following ember aura and portrait depth */
+const cursorAura=document.getElementById('cursor-aura');
+const mainPortrait=document.querySelector('.portrait-wrap');
+if(window.matchMedia('(pointer:fine)').matches){
+ window.addEventListener('pointermove',e=>{
+  if(cursorAura){cursorAura.style.left=e.clientX+'px';cursorAura.style.top=e.clientY+'px';}
+  if(mainPortrait){
+   const r=mainPortrait.getBoundingClientRect();
+   if(e.clientX>=r.left-70&&e.clientX<=r.right+70&&e.clientY>=r.top-70&&e.clientY<=r.bottom+70){
+    const dx=(e.clientX-r.left-r.width/2)/(r.width/2),dy=(e.clientY-r.top-r.height/2)/(r.height/2);
+    mainPortrait.style.transform='translateY(-6px) rotateY('+(dx*4).toFixed(1)+'deg) rotateX('+(-dy*3).toFixed(1)+'deg)';
+   }else{mainPortrait.style.transform='';}
+  }
+ },{passive:true});
+ window.addEventListener('blur',()=>{if(mainPortrait)mainPortrait.style.transform='';});
 }
 </script>
 </body>
